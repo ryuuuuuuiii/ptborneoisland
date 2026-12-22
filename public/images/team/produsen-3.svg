@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="42 44 236 316" fill="none">
+  <defs>
+    <linearGradient id="p3Skin" x1="160" y1="70" x2="160" y2="205" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D79B71"/>
+      <stop offset="100%" stop-color="#BE7F54"/>
+    </linearGradient>
+    <linearGradient id="p3Vest" x1="160" y1="215" x2="160" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#C9A260"/>
+      <stop offset="100%" stop-color="#A67E3F"/>
+    </linearGradient>
+  </defs>
+  <!-- Dark Green Inner Tee -->
+  <path d="M46 360C54 276 86 226 135 216H185C234 226 266 276 274 360H46Z" fill="#1B3927"/>
+  <!-- Field Utility Vest -->
+  <path d="M88 232L126 216L160 278L194 216L232 232L244 360H76L88 232Z" fill="url(#p3Vest)"/>
+  <path d="M160 278V360" stroke="#7A5A28" stroke-width="2.5" opacity="0.6"/>
+  <!-- Vest Pockets -->
+  <rect x="96" y="290" width="40" height="36" rx="6" fill="#9A7336" opacity="0.55"/>
+  <rect x="184" y="290" width="40" height="36" rx="6" fill="#9A7336" opacity="0.55"/>
+  <!-- Neck -->
+  <path d="M139 186H181V224C181 235 171 244 160 244C149 244 139 235 139 224V186Z" fill="#BA7B51"/>
+  <path d="M139 193C149 205 171 205 181 193V208C171 216 149 216 139 208V193Z" fill="#985E39" opacity="0.35"/>
+  <!-- Ears -->
+  <ellipse cx="109" cy="142" rx="8.5" ry="14" fill="#C4865C"/>
+  <ellipse cx="211" cy="142" rx="8.5" ry="14" fill="#C4865C"/>
+  <!-- Head -->
+  <path d="M113 116C113 84 133 66 160 66C187 66 207 84 207 116V148C207 179 187 202 160 202C133 202 113 179 113 148V116Z" fill="url(#p3Skin)"/>
+  <!-- Modern Short Hair -->
+  <path d="M108 122C106 82 128 54 162 54C194 54 214 78 211 122C206 106 198 96 186 92C168 86 140 88 122 100C115 106 111 114 108 122Z" fill="#231D1A"/>
+  <path d="M126 68C148 56 178 58 198 76" stroke="#3B312C" stroke-width="4" stroke-linecap="round" opacity="0.55"/>
+  <!-- Eyebrows -->
+  <path d="M128 124C135 120 144 120 150 123" stroke="#261E1A" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M170 123C176 120 185 120 192 124" stroke="#261E1A" stroke-width="3.6" stroke-linecap="round"/>
+  <!-- Eyes -->
+  <circle cx="140" cy="136" r="4.3" fill="#211815"/>
+  <circle cx="180" cy="136" r="4.3" fill="#211815"/>
+  <circle cx="141.5" cy="134.5" r="1.4" fill="#FFFFFF" opacity="0.85"/>
+  <circle cx="181.5" cy="134.5" r="1.4" fill="#FFFFFF" opacity="0.85"/>
+  <!-- Nose -->
+  <path d="M160 136V154C160 157 156 158 154 157" stroke="#9F653E" stroke-width="2.4" stroke-linecap="round"/>
+  <!-- Confident Friendly Smile -->
+  <path d="M144 168C152 178 168 178 176 168" stroke="#7A4428" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M148 170C154 174 166 174 172 170" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" opacity="0.85"/>
+</svg>

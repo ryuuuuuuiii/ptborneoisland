@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="42 44 236 316" fill="none">
+  <defs>
+    <linearGradient id="d3Skin" x1="160" y1="70" x2="160" y2="204" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#DEA67E"/>
+      <stop offset="100%" stop-color="#C6895F"/>
+    </linearGradient>
+    <linearGradient id="d3Jacket" x1="160" y1="215" x2="160" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#355B42"/>
+      <stop offset="100%" stop-color="#1E3B28"/>
+    </linearGradient>
+  </defs>
+  <!-- Inner Cream T-Shirt -->
+  <path d="M52 360C58 278 90 228 136 218H184C230 228 262 278 268 360H52Z" fill="#F4EFE4"/>
+  <!-- Open Overshirt Jacket -->
+  <path d="M50 360C56 276 88 226 132 216L144 360H50Z" fill="url(#d3Jacket)"/>
+  <path d="M270 360C264 276 232 226 188 216L176 360H270Z" fill="url(#d3Jacket)"/>
+  <!-- Jacket Collar -->
+  <path d="M132 216L146 254L128 260L116 226L132 216Z" fill="#274733"/>
+  <path d="M188 216L174 254L192 260L204 226L188 216Z" fill="#274733"/>
+  <!-- Neck -->
+  <path d="M140 186H180V222C180 232 171 240 160 240C149 240 140 232 140 222V186Z" fill="#BE825A"/>
+  <!-- Ears -->
+  <ellipse cx="110" cy="142" rx="8.5" ry="14" fill="#C98D64"/>
+  <ellipse cx="210" cy="142" rx="8.5" ry="14" fill="#C98D64"/>
+  <!-- Head -->
+  <path d="M114 116C114 84 133 66 160 66C187 66 206 84 206 116V148C206 179 186 200 160 200C134 200 114 179 114 148V116Z" fill="url(#d3Skin)"/>
+  <!-- Textured Wavy Hair -->
+  <path d="M108 122C106 82 124 54 156 52C182 50 206 66 212 100C214 110 212 120 210 124C202 102 188 92 168 92C150 92 134 96 120 110L108 122Z" fill="#241E1C"/>
+  <!-- Eyebrows -->
+  <path d="M128 124C135 120 144 120 150 123" stroke="#28201C" stroke-width="3.4" stroke-linecap="round"/>
+  <path d="M170 123C176 120 185 120 192 124" stroke="#28201C" stroke-width="3.4" stroke-linecap="round"/>
+  <!-- Eyes -->
+  <circle cx="140" cy="136" r="4.2" fill="#211815"/>
+  <circle cx="180" cy="136" r="4.2" fill="#211815"/>
+  <circle cx="141.4" cy="134.5" r="1.4" fill="#FFFFFF" opacity="0.85"/>
+  <circle cx="181.4" cy="134.5" r="1.4" fill="#FFFFFF" opacity="0.85"/>
+  <!-- Nose -->
+  <path d="M160 136V154C160 157 156 158 154 157" stroke="#A36842" stroke-width="2.3" stroke-linecap="round"/>
+  <!-- Friendly Grin -->
+  <path d="M145 168C152 177 168 177 175 168" stroke="#7E482D" stroke-width="2.8" stroke-linecap="round"/>
+</svg>

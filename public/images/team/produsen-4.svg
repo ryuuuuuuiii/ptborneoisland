@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="42 44 236 316" fill="none">
+  <defs>
+    <linearGradient id="p4Skin" x1="160" y1="74" x2="160" y2="202" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EBC09C"/>
+      <stop offset="100%" stop-color="#D8A27A"/>
+    </linearGradient>
+    <linearGradient id="p4Blazer" x1="160" y1="215" x2="160" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8A6136"/>
+      <stop offset="100%" stop-color="#5E3E1F"/>
+    </linearGradient>
+  </defs>
+  <!-- Back Hair Bun & Flowing Layers -->
+  <circle cx="160" cy="70" r="24" fill="#2A1E1B"/>
+  <path d="M104 128C102 82 126 60 160 60C194 60 218 82 216 128C216 164 212 192 206 206H114C108 192 104 164 104 128Z" fill="#2A1E1B"/>
+  <!-- Cream Inner Top -->
+  <path d="M58 360C64 282 94 234 136 220H184C226 234 256 282 262 360H58Z" fill="#F4EDE0"/>
+  <!-- Smart Warm Earth-Tone Blazer -->
+  <path d="M56 360C62 280 92 232 134 219L160 290L186 219C228 232 258 280 264 360H56Z" fill="url(#p4Blazer)"/>
+  <path d="M134 219L160 290L142 292L116 234L134 219Z" fill="#734E29"/>
+  <path d="M186 219L160 290L178 292L204 234L186 219Z" fill="#734E29"/>
+  <!-- Neck -->
+  <path d="M142 188H178V224C178 234 170 242 160 242C150 242 142 234 142 224V188Z" fill="#D49E77"/>
+  <!-- Ears -->
+  <ellipse cx="115" cy="144" rx="7" ry="12" fill="#DCA67F"/>
+  <ellipse cx="205" cy="144" rx="7" ry="12" fill="#DCA67F"/>
+  <circle cx="115" cy="154" r="3" fill="#DFC89F"/>
+  <circle cx="205" cy="154" r="3" fill="#DFC89F"/>
+  <!-- Face -->
+  <path d="M118 122C118 92 135 76 160 76C185 76 202 92 202 122V149C202 178 184 198 160 198C136 198 118 178 118 149V122Z" fill="url(#p4Skin)"/>
+  <!-- Side-parted Front Hair -->
+  <path d="M114 126C114 88 134 70 164 70C188 70 205 86 206 122C196 102 182 94 166 92C146 90 128 102 114 126Z" fill="#2A1E1B"/>
+  <!-- Soft Cheeks -->
+  <ellipse cx="133" cy="158" rx="9" ry="5" fill="#DC897A" opacity="0.28"/>
+  <ellipse cx="187" cy="158" rx="9" ry="5" fill="#DC897A" opacity="0.28"/>
+  <!-- Eyebrows -->
+  <path d="M130 126C136 122 144 122 150 125" stroke="#36241E" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M170 125C176 122 184 122 190 126" stroke="#36241E" stroke-width="2.8" stroke-linecap="round"/>
+  <!-- Eyes -->
+  <circle cx="141" cy="138" r="4.1" fill="#231814"/>
+  <circle cx="179" cy="138" r="4.1" fill="#231814"/>
+  <circle cx="142.3" cy="136.5" r="1.4" fill="#FFFFFF" opacity="0.85"/>
+  <circle cx="180.3" cy="136.5" r="1.4" fill="#FFFFFF" opacity="0.85"/>
+  <!-- Nose -->
+  <path d="M160 138V154C160 156 157 157 155 156" stroke="#BA815C" stroke-width="2.1" stroke-linecap="round"/>
+  <!-- Warm Smile -->
+  <path d="M146 168C153 176 167 176 174 168" stroke="#9F5343" stroke-width="2.8" stroke-linecap="round"/>
+</svg>

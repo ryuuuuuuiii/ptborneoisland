@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="42 44 236 316" fill="none">
+  <defs>
+    <linearGradient id="d5Skin" x1="160" y1="78" x2="160" y2="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EBBF9B"/>
+      <stop offset="100%" stop-color="#D69F78"/>
+    </linearGradient>
+    <linearGradient id="d5Hijab" x1="160" y1="54" x2="160" y2="276" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D8BA8E"/>
+      <stop offset="100%" stop-color="#B99665"/>
+    </linearGradient>
+    <linearGradient id="d5Top" x1="160" y1="220" x2="160" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2E583E"/>
+      <stop offset="100%" stop-color="#193323"/>
+    </linearGradient>
+  </defs>
+  <!-- Top / Tunic -->
+  <path d="M56 360C62 284 94 236 160 232C226 236 258 284 264 360H56Z" fill="url(#d5Top)"/>
+  <!-- Hijab Outer Drape -->
+  <path d="M96 138C96 84 122 54 160 54C198 54 224 84 224 138C224 184 236 226 244 264C220 278 192 286 160 286C128 286 100 278 76 264C84 226 96 184 96 138Z" fill="url(#d5Hijab)"/>
+  <!-- Soft Folds -->
+  <path d="M104 236C128 258 192 258 216 236" stroke="#9D7D4E" stroke-width="2.4" stroke-linecap="round" opacity="0.5"/>
+  <path d="M92 254C126 276 194 276 228 254" stroke="#9D7D4E" stroke-width="2" stroke-linecap="round" opacity="0.38"/>
+  <!-- Inner Under-cap -->
+  <path d="M114 128C114 96 132 76 160 76C188 76 206 96 206 128V154C206 184 186 204 160 204C134 204 114 184 114 154V128Z" fill="#9E7E50"/>
+  <!-- Face -->
+  <path d="M119 124C119 96 136 82 160 82C184 82 201 96 201 124V150C201 178 183 198 160 198C137 198 119 178 119 150V124Z" fill="url(#d5Skin)"/>
+  <!-- Cheeks -->
+  <ellipse cx="133" cy="158" rx="8.5" ry="4.5" fill="#DF8A7C" opacity="0.26"/>
+  <ellipse cx="187" cy="158" rx="8.5" ry="4.5" fill="#DF8A7C" opacity="0.26"/>
+  <!-- Eyebrows -->
+  <path d="M131 125C137 122 145 122 150 124" stroke="#3A2820" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M170 124C175 122 183 122 189 125" stroke="#3A2820" stroke-width="2.6" stroke-linecap="round"/>
+  <!-- Eyes -->
+  <circle cx="140" cy="138" r="3.9" fill="#231814"/>
+  <circle cx="180" cy="138" r="3.9" fill="#231814"/>
+  <!-- Round Gold Glasses -->
+  <circle cx="140" cy="138" r="13.5" fill="#FFFFFF" fill-opacity="0.16" stroke="#9A7120" stroke-width="2.2"/>
+  <circle cx="180" cy="138" r="13.5" fill="#FFFFFF" fill-opacity="0.16" stroke="#9A7120" stroke-width="2.2"/>
+  <path d="M153.5 138H166.5" stroke="#9A7120" stroke-width="2.2"/>
+  <!-- Nose -->
+  <path d="M160 139V154C160 156 157 157 155 156" stroke="#B67E59" stroke-width="2" stroke-linecap="round"/>
+  <!-- Smile -->
+  <path d="M147 168C153 175 167 175 173 168" stroke="#9F5343" stroke-width="2.7" stroke-linecap="round"/>
+  <!-- Pin Accent -->
+  <circle cx="160" cy="215" r="4.2" fill="#1A3524"/>
+  <circle cx="160" cy="215" r="1.8" fill="#DFC89F"/>
+</svg>

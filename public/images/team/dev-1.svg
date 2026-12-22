@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="42 44 236 316" fill="none">
+  <defs>
+    <linearGradient id="d1Skin" x1="160" y1="70" x2="160" y2="205" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E2AE86"/>
+      <stop offset="100%" stop-color="#CB9168"/>
+    </linearGradient>
+    <linearGradient id="d1Hoodie" x1="160" y1="210" x2="160" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#223D2D"/>
+      <stop offset="100%" stop-color="#12241A"/>
+    </linearGradient>
+  </defs>
+  <!-- Tech Hoodie -->
+  <path d="M46 360C54 274 88 224 134 214L160 226L186 214C232 224 266 274 274 360H46Z" fill="url(#d1Hoodie)"/>
+  <!-- Hood Collar -->
+  <path d="M120 218C130 246 190 246 200 218C194 206 184 202 160 202C136 202 126 206 120 218Z" fill="#183022"/>
+  <!-- Drawstrings -->
+  <path d="M144 238V292" stroke="#DFC89F" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M176 238V292" stroke="#DFC89F" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="144" cy="295" r="3" fill="#C99D44"/>
+  <circle cx="176" cy="295" r="3" fill="#C99D44"/>
+  <!-- Neck -->
+  <path d="M140 186H180V220C180 230 171 238 160 238C149 238 140 230 140 220V186Z" fill="#C28860"/>
+  <!-- Ears -->
+  <ellipse cx="110" cy="142" rx="8.5" ry="14" fill="#CE946B"/>
+  <ellipse cx="210" cy="142" rx="8.5" ry="14" fill="#CE946B"/>
+  <!-- Head -->
+  <path d="M114 116C114 84 133 66 160 66C187 66 206 84 206 116V148C206 179 186 200 160 200C134 200 114 179 114 148V116Z" fill="url(#d1Skin)"/>
+  <!-- Modern Swept Hair -->
+  <path d="M108 124C106 80 128 50 164 52C196 54 214 78 211 124C204 102 192 92 174 88C152 84 130 92 116 110L108 124Z" fill="#1F1B1A"/>
+  <!-- Eyebrows -->
+  <path d="M128 122C134 119 143 119 149 122" stroke="#251F1D" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M171 122C177 119 186 119 192 122" stroke="#251F1D" stroke-width="3.2" stroke-linecap="round"/>
+  <!-- Eyes -->
+  <circle cx="139" cy="136" r="4" fill="#1D1715"/>
+  <circle cx="181" cy="136" r="4" fill="#1D1715"/>
+  <!-- Sleek Glasses -->
+  <rect x="122" y="126" width="32" height="22" rx="7" fill="#FFFFFF" fill-opacity="0.16" stroke="#1E2922" stroke-width="2.8"/>
+  <rect x="166" y="126" width="32" height="22" rx="7" fill="#FFFFFF" fill-opacity="0.16" stroke="#1E2922" stroke-width="2.8"/>
+  <path d="M154 136H166" stroke="#1E2922" stroke-width="2.8"/>
+  <!-- Nose -->
+  <path d="M160 138V154C160 156 156 158 154 157" stroke="#A76E48" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- Smile -->
+  <path d="M146 168C153 176 167 176 174 168" stroke="#804A30" stroke-width="2.6" stroke-linecap="round"/>
+</svg>

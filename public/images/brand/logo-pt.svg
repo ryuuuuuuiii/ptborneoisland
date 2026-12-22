@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Logo PT Borneo Island">
+  <defs>
+    <radialGradient id="ptBg" cx="46%" cy="42%" r="60%">
+      <stop offset="0%" stop-color="#FAF7F0"/>
+      <stop offset="74%" stop-color="#F3EEE3"/>
+      <stop offset="100%" stop-color="#EBE4D5"/>
+    </radialGradient>
+    <linearGradient id="ptLeaf" x1="6%" y1="94%" x2="94%" y2="6%">
+      <stop offset="0%" stop-color="#9A701E"/>
+      <stop offset="52%" stop-color="#BF9338"/>
+      <stop offset="100%" stop-color="#D6B059"/>
+    </linearGradient>
+    <linearGradient id="ptArc" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D1B272" stop-opacity="0.82"/>
+      <stop offset="50%" stop-color="#B99244" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#D1B272" stop-opacity="0.76"/>
+    </linearGradient>
+    <linearGradient id="ptGreen" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1E402A"/>
+      <stop offset="100%" stop-color="#142C1D"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Warm Cream Circular Medallion -->
+  <circle cx="256" cy="256" r="236" fill="url(#ptBg)"/>
+
+  <!-- Outer Deep Forest Green Ring -->
+  <circle cx="256" cy="256" r="238" fill="none" stroke="#1A3524" stroke-width="15"/>
+
+  <!-- Signature Dual Tapered Gold Inner Crescent Arcs -->
+  <path d="M 293.0 46.2 A 213 213 0 0 1 453.5 335.8 A 228 228 0 0 0 293.0 46.2 Z" fill="url(#ptArc)"/>
+  <path d="M 219.0 465.8 A 213 213 0 0 1 58.5 176.2 A 228 228 0 0 0 219.0 465.8 Z" fill="url(#ptArc)"/>
+
+  <!-- Optically Centered PT Monogram & Golden Leaf -->
+  <g transform="translate(260, 256) scale(0.94) translate(-256, -256)">
+    <!-- Classic High-Contrast Serif "P" (Upper-Left) -->
+    <path fill="url(#ptGreen)" fill-rule="evenodd" d="
+      M 122 96
+      L 220 96
+      C 268 96, 294 120, 294 155
+      C 294 191, 266 216, 218 216
+      L 182 216
+      L 182 288
+      C 182 305, 189 311, 206 312
+      L 210 312
+      L 210 321
+      L 122 321
+      L 122 312
+      L 126 312
+      C 143 311, 150 305, 150 288
+      L 150 129
+      C 150 112, 143 106, 126 105
+      L 122 105
+      Z
+      M 182 109
+      L 182 203
+      L 212 203
+      C 242 203, 258 184, 258 155
+      C 258 126, 242 109, 212 109
+      Z
+    "/>
+
+    <!-- Classic High-Contrast Serif "T" (Lower-Right, Nestled Below P Bowl) -->
+    <path fill="url(#ptGreen)" d="
+      M 215 232
+      L 389 232
+      L 393 277
+      L 383 277
+      C 377 253, 367 245, 344 245
+      L 318 245
+      L 318 381
+      C 318 399, 325 405, 344 406
+      L 350 406
+      L 350 416
+      L 254 416
+      L 254 406
+      L 260 406
+      C 279 405, 286 399, 286 381
+      L 286 245
+      L 260 245
+      C 237 245, 227 253, 221 277
+      L 211 277
+      Z
+    "/>
+
+    <!-- Signature Golden Botanical Leaf Accent -->
+    <path fill="url(#ptLeaf)" d="
+      M 294 214
+      C 296 172, 324 140, 370 127
+      C 367 173, 338 207, 294 214
+      Z
+    "/>
+    <path d="M 297 211 C 316 189, 337 167, 358 142" fill="none" stroke="#F6F1E5" stroke-width="3.2" stroke-linecap="round" opacity="0.58"/>
+  </g>
+</svg>

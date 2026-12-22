@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="42 44 236 316" fill="none">
+  <defs>
+    <linearGradient id="p6Skin" x1="160" y1="78" x2="160" y2="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ECC29F"/>
+      <stop offset="100%" stop-color="#D79F79"/>
+    </linearGradient>
+    <linearGradient id="p6Hijab" x1="160" y1="54" x2="160" y2="276" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#76947C"/>
+      <stop offset="100%" stop-color="#4F6E56"/>
+    </linearGradient>
+    <linearGradient id="p6Blouse" x1="160" y1="220" x2="160" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#DFC89F"/>
+      <stop offset="100%" stop-color="#C5A774"/>
+    </linearGradient>
+  </defs>
+  <!-- Warm Sand Tunic / Blouse -->
+  <path d="M56 360C62 284 94 236 160 232C226 236 258 284 264 360H56Z" fill="url(#p6Blouse)"/>
+  <!-- Subtle Center Pleat -->
+  <path d="M160 248V360" stroke="#B3935E" stroke-width="2" opacity="0.5"/>
+  <!-- Hijab Outer Drape -->
+  <path d="M96 138C96 84 122 54 160 54C198 54 224 84 224 138C224 184 235 224 242 262C218 276 190 284 160 284C130 284 102 276 78 262C85 224 96 184 96 138Z" fill="url(#p6Hijab)"/>
+  <!-- Hijab Soft Folds -->
+  <path d="M104 234C128 256 192 256 216 234" stroke="#3B5641" stroke-width="2.4" stroke-linecap="round" opacity="0.5"/>
+  <path d="M92 252C126 274 194 274 228 252" stroke="#3B5641" stroke-width="2" stroke-linecap="round" opacity="0.38"/>
+  <!-- Inner Hijab Under-cap -->
+  <path d="M114 128C114 96 132 76 160 76C188 76 206 96 206 128V154C206 184 186 204 160 204C134 204 114 184 114 154V128Z" fill="#3D5944"/>
+  <!-- Face -->
+  <path d="M119 124C119 96 136 82 160 82C184 82 201 96 201 124V150C201 178 183 198 160 198C137 198 119 178 119 150V124Z" fill="url(#p6Skin)"/>
+  <!-- Soft Cheeks -->
+  <ellipse cx="133" cy="158" rx="9" ry="4.8" fill="#DF897B" opacity="0.28"/>
+  <ellipse cx="187" cy="158" rx="9" ry="4.8" fill="#DF897B" opacity="0.28"/>
+  <!-- Eyebrows -->
+  <path d="M131 125C137 121 145 121 150 124" stroke="#3A2720" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M170 124C175 121 183 121 189 125" stroke="#3A2720" stroke-width="2.6" stroke-linecap="round"/>
+  <!-- Eyes -->
+  <circle cx="141" cy="138" r="4.1" fill="#231814"/>
+  <circle cx="179" cy="138" r="4.1" fill="#231814"/>
+  <circle cx="142.3" cy="136.5" r="1.4" fill="#FFFFFF" opacity="0.88"/>
+  <circle cx="180.3" cy="136.5" r="1.4" fill="#FFFFFF" opacity="0.88"/>
+  <path d="M135 135L132 133" stroke="#231814" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M185 135L188 133" stroke="#231814" stroke-width="1.5" stroke-linecap="round"/>
+  <!-- Nose -->
+  <path d="M160 138V154C160 156 157 157 155 156" stroke="#BA815C" stroke-width="2.1" stroke-linecap="round"/>
+  <!-- Warm Smile -->
+  <path d="M146 168C153 176 167 176 174 168" stroke="#A05242" stroke-width="2.8" stroke-linecap="round"/>
+  <!-- Gold Brooch Pin -->
+  <circle cx="160" cy="215" r="4.5" fill="#C99D44"/>
+  <circle cx="160" cy="215" r="2" fill="#FFF8E8"/>
+</svg>
