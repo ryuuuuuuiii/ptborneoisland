@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Facades\Cache;
 
 class Review extends Model
 {
@@ -24,6 +25,17 @@ class Review extends Model
             'is_approved' => 'boolean',
             'is_featured' => 'boolean',
         ];
+    }
+
+    protected static function booted(): void
+    {
+        $flush = static function (): void {
+            Cache::forget('home_page_data');
+            Cache::forget('reviews_page_data');
+        };
+
+        static::saved($flush);
+        static::deleted($flush);
     }
 
     public function product(): BelongsTo

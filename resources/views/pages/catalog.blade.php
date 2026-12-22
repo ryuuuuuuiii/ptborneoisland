@@ -7,9 +7,9 @@
     <section class="relative pt-24 pb-8 sm:pt-36 sm:pb-18 bg-[#1A3524] text-[#F7F5EE] overflow-hidden">
         <div class="absolute inset-0 pointer-events-none">
             <div class="grid grid-cols-3 h-full w-full opacity-30">
-                <img src="{{ asset('images/site/hero-shells-bg.jpg') }}" alt="" class="w-full h-full object-cover">
-                <img src="{{ asset('images/products/bonggol-jagung-kering.jpg') }}" alt="" class="w-full h-full object-cover">
-                <img src="{{ asset('images/products/daun-pisang-bubuk.jpg') }}" alt="" class="w-full h-full object-cover">
+                <img src="{{ \App\Models\Product::resolveAssetUrl('images/site/hero-shells-bg.jpg') }}" alt="" decoding="async" class="w-full h-full object-cover">
+                <img src="{{ \App\Models\Product::resolveAssetUrl('images/products/bonggol-jagung-kering.jpg') }}" alt="" decoding="async" class="w-full h-full object-cover">
+                <img src="{{ \App\Models\Product::resolveAssetUrl('images/products/daun-pisang-bubuk.jpg') }}" alt="" decoding="async" class="w-full h-full object-cover">
             </div>
             <div class="absolute inset-0 bg-gradient-to-r from-[#13281B]/95 via-[#1A3524]/88 to-[#13281B]/82"></div>
         </div>
@@ -243,7 +243,7 @@
             <div class="flex overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar gap-3 -mx-4 px-4 pt-1 pb-3 md:mx-0 md:px-0 md:py-1 md:grid md:grid-cols-3 md:gap-6">
                 <a href="{{ route('product.show', 'bubuk-cangkang-kerang') }}" class="group reveal snap-start shrink-0 w-[78%] sm:w-[60%] md:w-auto card-lift bg-white rounded-2xl sm:rounded-3xl border border-[#E0D8C8] p-4 sm:p-6 space-y-3 sm:space-y-4 block">
                     <div class="aspect-[16/10] rounded-xl sm:rounded-2xl overflow-hidden bg-[#F7F5EE]">
-                        <img src="{{ asset('images/products/bubuk-halus-macro.jpg') }}" alt="Bubuk Cangkang Kerang Alami" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105">
+                        <img src="{{ \App\Models\Product::resolveAssetUrl('images/products/bubuk-halus-macro.jpg') }}" alt="Bubuk Cangkang Kerang Alami" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105">
                     </div>
                     <div class="space-y-1.5 sm:space-y-2">
                         <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#9A7120]">Halus 10–50 µm · Kasar 50–100 µm</span>
@@ -258,7 +258,7 @@
 
                 <a href="{{ route('product.show', 'bonggol-jagung-kering') }}" class="group reveal delay-1 snap-start shrink-0 w-[78%] sm:w-[60%] md:w-auto card-lift bg-white rounded-2xl sm:rounded-3xl border border-[#E0D8C8] p-4 sm:p-6 space-y-3 sm:space-y-4 block">
                     <div class="aspect-[16/10] rounded-xl sm:rounded-2xl overflow-hidden bg-[#F7F5EE]">
-                        <img src="{{ asset('images/products/bonggol-jagung-kering.jpg') }}" alt="Bonggol Jagung Kering Alami" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105">
+                        <img src="{{ \App\Models\Product::resolveAssetUrl('images/products/bonggol-jagung-kering.jpg') }}" alt="Bonggol Jagung Kering Alami" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105">
                     </div>
                     <div class="space-y-1.5 sm:space-y-2">
                         <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#9A7120]">Bahan Baku Siap Olah</span>
@@ -273,7 +273,7 @@
 
                 <a href="{{ route('product.show', 'bubuk-daun-pisang-kering') }}" class="group reveal delay-2 snap-start shrink-0 w-[78%] sm:w-[60%] md:w-auto card-lift card-lift-dark bg-[#1A3524] text-[#F7F5EE] rounded-2xl sm:rounded-3xl border border-[#1A3524] p-4 sm:p-6 space-y-3 sm:space-y-4 block">
                     <div class="aspect-[16/10] rounded-xl sm:rounded-2xl overflow-hidden bg-[#13281B]">
-                        <img src="{{ asset('images/products/daun-pisang-bubuk.jpg') }}" alt="Bubuk Daun Pisang Kering Alami" loading="lazy" decoding="async" class="w-full h-full object-cover opacity-95 transition-transform duration-500 ease-out group-hover:scale-105">
+                        <img src="{{ \App\Models\Product::resolveAssetUrl('images/products/daun-pisang-bubuk.jpg') }}" alt="Bubuk Daun Pisang Kering Alami" loading="lazy" decoding="async" class="w-full h-full object-cover opacity-95 transition-transform duration-500 ease-out group-hover:scale-105">
                     </div>
                     <div class="space-y-1.5 sm:space-y-2">
                         <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#DFC89F]">100% Daun Pisang Pilihan</span>

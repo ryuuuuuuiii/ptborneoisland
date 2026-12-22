@@ -1,4 +1,4 @@
-const CACHE_TTL_MS = 60_000;
+const CACHE_TTL_MS = 300_000;
 
 function normalizePath(urlObj) {
     const p = urlObj.pathname.replace(/\/+$/, '');
@@ -382,48 +382,75 @@ export function initMobileBottomNavSpa({ onPageMount, initialAbort = null, pageS
         pageCache.clear();
     });
 
+    const canBackgroundPrefetch = () => {
+        const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+        if (conn?.saveData) return false;
+        if (conn?.effectiveType && /^(slow-2g|2g)$/i.test(conn.effectiveType)) return false;
+        return true;
+    };
+
+    const enqueueStaggeredPrefetch = (urls, intervalMs = 650) => {
+        if (!canBackgroundPrefetch() || urls.length === 0) return;
+        let idx = 0;
+        const step = () => {
+            if (idx >= urls.length) return;
+            const url = urls[idx++];
+            fetchPageHtml(url).catch(() => {});
+            if (idx < urls.length) {
+                window.setTimeout(step, intervalMs);
+            }
+        };
+        step();
+    };
+
     const prefetchMainLinks = () => {
+        if (!canBackgroundPrefetch()) return;
         const currentUrl = new URL(window.location.href);
+        const urls = [];
         mainEl.querySelectorAll('a[data-spa-prefetch]').forEach((link) => {
             try {
                 const u = new URL(link.href, window.location.origin);
                 if (u.origin === window.location.origin && normalizePath(u) !== normalizePath(currentUrl)) {
-                    fetchPageHtml(u.href).catch(() => {});
+                    urls.push(u.href);
                 }
             } catch {
                 // ignore
             }
         });
+        enqueueStaggeredPrefetch(Array.from(new Set(urls)), 650);
     };
 
     const scheduleMainPrefetch = () => {
         if ('requestIdleCallback' in window) {
-            window.requestIdleCallback(prefetchMainLinks, { timeout: 1500 });
+            window.requestIdleCallback(prefetchMainLinks, { timeout: 2200 });
         } else {
-            window.setTimeout(prefetchMainLinks, 600);
+            window.setTimeout(prefetchMainLinks, 900);
         }
     };
 
-    // Quietly prefetch sibling bottom-nav tabs on mobile + marked in-page SPA links when browser is idle
+    // Quietly prefetch sibling bottom-nav tabs on mobile (staggered so serverless & DB aren't hammered at once)
     const schedulePrefetch = () => {
+        if (!canBackgroundPrefetch()) return;
         prefetchMainLinks();
         if (window.innerWidth >= 1024) return;
         const currentUrl = new URL(window.location.href);
+        const urls = [];
         navLinks.forEach((link) => {
             try {
                 const u = new URL(link.href, window.location.origin);
                 if (normalizePath(u) !== normalizePath(currentUrl)) {
-                    fetchPageHtml(u.href).catch(() => {});
+                    urls.push(u.href);
                 }
             } catch {
                 // ignore
             }
         });
+        enqueueStaggeredPrefetch(Array.from(new Set(urls)), 850);
     };
 
     if ('requestIdleCallback' in window) {
-        window.requestIdleCallback(schedulePrefetch, { timeout: 2200 });
+        window.requestIdleCallback(schedulePrefetch, { timeout: 3000 });
     } else {
-        window.setTimeout(schedulePrefetch, 1200);
+        window.setTimeout(schedulePrefetch, 1800);
     }
 }

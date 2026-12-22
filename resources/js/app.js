@@ -10,23 +10,48 @@ document.addEventListener('DOMContentLoaded', () => {
     initAiChatPage();
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // 1. Scroll Progress Bar & Floating Navbar State (GPU-friendly rAF throttled)
+    // 1. Scroll Progress Bar & Floating Navbar State (Zero-Reflow Cached Metrics + rAF throttled)
     const progressEl = document.getElementById('scrollProgress');
     const navWrap = document.getElementById('siteNav');
     let ticking = false;
+    let cachedMaxScroll = 1;
+    let lastScrolled = null;
+
+    const refreshScrollMetrics = () => {
+        cachedMaxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    };
 
     const updateScrollUI = () => {
         const y = window.scrollY || 0;
         if (navWrap) {
-            navWrap.classList.toggle('is-scrolled', y > 56);
+            const scrolled = y > 56;
+            if (scrolled !== lastScrolled) {
+                navWrap.classList.toggle('is-scrolled', scrolled);
+                lastScrolled = scrolled;
+            }
         }
         if (progressEl) {
-            const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-            const ratio = Math.min(1, Math.max(0, y / maxScroll));
+            const ratio = Math.min(1, Math.max(0, y / cachedMaxScroll));
             progressEl.style.transform = `scaleX(${ratio})`;
         }
         ticking = false;
     };
+
+    refreshScrollMetrics();
+    window.addEventListener('resize', () => {
+        refreshScrollMetrics();
+        if (!ticking) {
+            window.requestAnimationFrame(updateScrollUI);
+            ticking = true;
+        }
+    }, { passive: true });
+
+    if ('ResizeObserver' in window) {
+        const bodyResizeObs = new ResizeObserver(() => {
+            refreshScrollMetrics();
+        });
+        bodyResizeObs.observe(document.body);
+    }
 
     window.addEventListener('scroll', () => {
         if (!ticking) {
@@ -42,6 +67,7 @@ document.addEventListener('DOMContentLoaded', () => {
         .replace(/"/g, '&quot;');
 
     const initPageInteractiveUi = (scope = document, signal = null) => {
+        refreshScrollMetrics();
         updateScrollUI();
         initSlowImageSkeletons(scope, signal);
         if (getCurrentLang() === 'en') {
@@ -127,24 +153,52 @@ document.addEventListener('DOMContentLoaded', () => {
             signal?.addEventListener('abort', () => countObserver.disconnect(), { once: true });
         }
 
-        // 5. Subtle Hero Pointer Parallax (Desktop Only)
+        // 5. Subtle Hero Pointer Parallax (Desktop Only, rAF-throttled + Cached Rect)
         const heroStage = scope.querySelector('[data-parallax-stage]');
         if (heroStage && !reducedMotion && window.innerWidth >= 1024) {
-            const layers = heroStage.querySelectorAll('[data-parallax-depth]');
+            const layers = Array.from(heroStage.querySelectorAll('[data-parallax-depth]')).map((el) => ({
+                el,
+                depth: parseFloat(el.dataset.parallaxDepth || '12'),
+            }));
+            let stageRect = null;
+            let pRaf = 0;
+            let lastX = 0;
+            let lastY = 0;
+
+            const applyParallax = () => {
+                pRaf = 0;
+                if (!stageRect || stageRect.width <= 0 || stageRect.height <= 0) return;
+                const nx = (lastX - stageRect.left) / stageRect.width - 0.5;
+                const ny = (lastY - stageRect.top) / stageRect.height - 0.5;
+                for (let i = 0; i < layers.length; i++) {
+                    const { el, depth } = layers[i];
+                    el.style.transform = `translate3d(${(nx * depth).toFixed(1)}px, ${(ny * depth * 0.6).toFixed(1)}px, 0)`;
+                }
+            };
+
+            heroStage.addEventListener('pointerenter', () => {
+                stageRect = heroStage.getBoundingClientRect();
+            }, { passive: true, ...(signal ? { signal } : {}) });
+
             heroStage.addEventListener('pointermove', (e) => {
-                const rect = heroStage.getBoundingClientRect();
-                const nx = (e.clientX - rect.left) / rect.width - 0.5;
-                const ny = (e.clientY - rect.top) / rect.height - 0.5;
-                layers.forEach((layer) => {
-                    const depth = parseFloat(layer.dataset.parallaxDepth || '12');
-                    layer.style.transform = `translate3d(${(nx * depth).toFixed(1)}px, ${(ny * depth * 0.6).toFixed(1)}px, 0)`;
-                });
-            });
+                if (!stageRect) stageRect = heroStage.getBoundingClientRect();
+                lastX = e.clientX;
+                lastY = e.clientY;
+                if (!pRaf) {
+                    pRaf = window.requestAnimationFrame(applyParallax);
+                }
+            }, { passive: true, ...(signal ? { signal } : {}) });
+
             heroStage.addEventListener('pointerleave', () => {
-                layers.forEach((layer) => {
-                    layer.style.transform = 'translate3d(0, 0, 0)';
-                });
-            });
+                if (pRaf) {
+                    window.cancelAnimationFrame(pRaf);
+                    pRaf = 0;
+                }
+                stageRect = null;
+                for (let i = 0; i < layers.length; i++) {
+                    layers[i].el.style.transform = 'translate3d(0, 0, 0)';
+                }
+            }, { passive: true, ...(signal ? { signal } : {}) });
         }
 
         // 7. Horizontal Carousel Scroll Buttons ([data-carousel-prev] / [data-carousel-next])

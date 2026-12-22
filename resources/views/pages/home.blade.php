@@ -9,23 +9,27 @@
         <div class="absolute inset-0 z-0 overflow-hidden pointer-events-none">
             {{-- Base Layer: Sunlit Coastal Beach Sand & Seashells --}}
             <img
-                src="{{ asset('images/site/hero-shells-bg.jpg') }}"
+                src="{{ \App\Models\Product::resolveAssetUrl('images/site/hero-shells-bg.jpg') }}"
                 alt=""
+                fetchpriority="high"
+                decoding="async"
                 class="absolute inset-0 w-full h-full object-cover object-center opacity-90 scale-[1.02]"
             >
 
             {{-- Softly Feathered Dried Banana Leaf Layer (Top-Right Coastal Foliage Blend) --}}
             <img
-                src="{{ asset('images/products/daun-pisang-bubuk.jpg') }}"
+                src="{{ \App\Models\Product::resolveAssetUrl('images/products/daun-pisang-bubuk.jpg') }}"
                 alt=""
+                decoding="async"
                 class="absolute inset-0 w-full h-full object-cover object-right-top opacity-55"
                 style="-webkit-mask-image: radial-gradient(ellipse 56% 62% at 94% 16%, rgba(0,0,0,0.95) 18%, rgba(0,0,0,0.45) 48%, transparent 74%); mask-image: radial-gradient(ellipse 56% 62% at 94% 16%, rgba(0,0,0,0.95) 18%, rgba(0,0,0,0.45) 48%, transparent 74%);"
             >
 
             {{-- Softly Feathered Dried Corncobs Layer (Bottom-Right Warm Harvest Blend) --}}
             <img
-                src="{{ asset('images/products/bonggol-jagung-kering.jpg') }}"
+                src="{{ \App\Models\Product::resolveAssetUrl('images/products/bonggol-jagung-kering.jpg') }}"
                 alt=""
+                decoding="async"
                 class="absolute inset-0 w-full h-full object-cover object-right-bottom opacity-60"
                 style="-webkit-mask-image: radial-gradient(ellipse 54% 58% at 88% 92%, rgba(0,0,0,0.95) 20%, rgba(0,0,0,0.45) 48%, transparent 74%); mask-image: radial-gradient(ellipse 54% 58% at 88% 92%, rgba(0,0,0,0.95) 20%, rgba(0,0,0,0.45) 48%, transparent 74%);"
             >
@@ -110,8 +114,8 @@
                         aria-label="Klik untuk melihat produk unggulan berikutnya"
                         class="relative w-full max-w-[360px] sm:max-w-[460px] mx-auto pt-1 pb-1 sm:pt-12 sm:pb-11 min-h-[195px] sm:min-h-[410px] flex items-center justify-center cursor-pointer select-none focus:outline-none"
                     >
-                        {{-- Soft Dynamic Glow Backdrop --}}
-                        <div id="heroMoodGlow" class="absolute inset-x-6 inset-y-6 rounded-full bg-[#DFC89F]/45 blur-3xl -z-10 pointer-events-none transition-colors duration-700"></div>
+                        {{-- Soft Dynamic Glow Backdrop (Zero-Blur Radial Gradient for 60fps GPU) --}}
+                        <div id="heroMoodGlow" class="absolute -inset-6 rounded-full -z-10 pointer-events-none transition-opacity duration-700" style="background: radial-gradient(circle, var(--hero-glow-color, rgba(223, 200, 159, 0.52)) 0%, transparent 70%);"></div>
 
                         {{-- Floating Badge Top-Left (Desktop/Tablet) --}}
                         <div data-parallax-depth="8" class="hidden sm:flex items-center gap-3 absolute left-0 top-0 z-30 bg-white/95 backdrop-blur-md border border-[#E0D8C8] rounded-2xl px-4 py-2.5 shadow-[0_12px_30px_-8px_rgba(19,40,27,0.16)] whitespace-nowrap transition-transform duration-300 ease-out will-change-transform">
@@ -124,24 +128,34 @@
 
                         {{-- Visual 1: Trio Kemasan Cangkang Kerang --}}
                         <div data-mood-visual="shell" class="hero-mood-visual relative z-10 flex items-end justify-center w-full">
-                            <div data-parallax-depth="-10" class="relative z-10 shrink-0 -mr-6 sm:-mr-10 lg:-mr-9 xl:-mr-11 mb-2 transition-transform duration-300 ease-out will-change-transform">
+                            <div data-parallax-depth="-10" class="relative z-10 shrink-0 -mr-6 sm:-mr-10 lg:-mr-9 xl:-mr-11 mb-2 transition-transform duration-300 ease-out">
                                 <img
-                                    src="{{ asset('images/products/cangkang-kerang-kemasan-1kg.png') }}"
+                                    src="{{ \App\Models\Product::resolveAssetUrl('images/products/cangkang-kerang-kemasan-1kg.png') }}"
                                     alt="Kemasan Bubuk Cangkang Kerang 1 kg"
+                                    width="185"
+                                    height="249"
+                                    decoding="async"
                                     class="w-20 sm:w-36 lg:w-32 xl:w-40 h-auto drop-shadow-2xl opacity-95 -rotate-6 animate-float-slow-alt select-none"
                                 >
                             </div>
-                            <div data-parallax-depth="14" class="relative z-20 shrink-0 transition-transform duration-300 ease-out will-change-transform">
+                            <div data-parallax-depth="14" class="relative z-20 shrink-0 transition-transform duration-300 ease-out">
                                 <img
-                                    src="{{ asset('images/products/cangkang-kerang-kemasan-1kg.png') }}"
+                                    src="{{ \App\Models\Product::resolveAssetUrl('images/products/cangkang-kerang-kemasan-1kg.png') }}"
                                     alt="Kemasan Utama Bubuk Cangkang Kerang PT Borneo Island"
+                                    width="185"
+                                    height="249"
+                                    fetchpriority="high"
+                                    decoding="async"
                                     class="w-32 sm:w-56 lg:w-52 xl:w-60 h-auto drop-shadow-[0_28px_35px_rgba(19,40,27,0.34)] animate-float-slow select-none"
                                 >
                             </div>
-                            <div data-parallax-depth="-8" class="relative z-10 shrink-0 -ml-6 sm:-ml-10 lg:-ml-9 xl:-ml-11 mb-2 transition-transform duration-300 ease-out will-change-transform">
+                            <div data-parallax-depth="-8" class="relative z-10 shrink-0 -ml-6 sm:-ml-10 lg:-ml-9 xl:-ml-11 mb-2 transition-transform duration-300 ease-out">
                                 <img
-                                    src="{{ asset('images/products/cangkang-kerang-kemasan-1kg.png') }}"
+                                    src="{{ \App\Models\Product::resolveAssetUrl('images/products/cangkang-kerang-kemasan-1kg.png') }}"
                                     alt="Kemasan Varian Bubuk Cangkang Kerang"
+                                    width="185"
+                                    height="249"
+                                    decoding="async"
                                     class="w-20 sm:w-36 lg:w-32 xl:w-40 h-auto drop-shadow-2xl opacity-95 rotate-6 animate-float-slow-alt select-none"
                                 >
                             </div>
@@ -150,7 +164,7 @@
                         {{-- Visual 2: Editorial Bonggol Jagung Kering --}}
                         <div data-mood-visual="corncob" class="hero-mood-visual is-hidden z-10 flex items-center justify-center w-full px-2 sm:px-3">
                             <div class="group relative block w-full max-w-[300px] sm:max-w-[380px] rounded-2xl sm:rounded-[2rem] overflow-hidden border-2 sm:border-4 border-white shadow-[0_20px_35px_-12px_rgba(72,46,16,0.32)] animate-float-slow">
-                                <img src="{{ asset('images/products/bonggol-jagung-kering.jpg') }}" alt="Bonggol Jagung Kering Alami PT Borneo Island" class="w-full aspect-[16/10] sm:aspect-[4/3] object-cover group-hover:scale-105 transition duration-500">
+                                <img src="{{ \App\Models\Product::resolveAssetUrl('images/products/bonggol-jagung-kering.jpg') }}" alt="Bonggol Jagung Kering Alami PT Borneo Island" loading="lazy" decoding="async" class="w-full aspect-[16/10] sm:aspect-[4/3] object-cover group-hover:scale-105 transition duration-500">
                                 <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#2B2014]/90 via-[#2B2014]/45 to-transparent p-3 sm:p-4 text-white">
                                     <div class="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-[#F7DFAC]">Siap Diolah: Bubuk · Briket · Cat Litter</div>
                                     <div class="font-display text-sm sm:text-lg leading-tight">Bonggol Jagung Kering Alami</div>
@@ -161,7 +175,7 @@
                         {{-- Visual 3: Editorial Bubuk Daun Pisang Kering --}}
                         <div data-mood-visual="banana" class="hero-mood-visual is-hidden z-10 flex items-center justify-center w-full px-2 sm:px-3">
                             <div class="group relative block w-full max-w-[300px] sm:max-w-[380px] rounded-2xl sm:rounded-[2rem] overflow-hidden border-2 sm:border-4 border-white shadow-[0_20px_35px_-12px_rgba(22,46,31,0.32)] animate-float-slow">
-                                <img src="{{ asset('images/products/daun-pisang-bubuk.jpg') }}" alt="Bubuk Daun Pisang Kering Alami" class="w-full aspect-[16/10] sm:aspect-[4/3] object-cover group-hover:scale-105 transition duration-500">
+                                <img src="{{ \App\Models\Product::resolveAssetUrl('images/products/daun-pisang-bubuk.jpg') }}" alt="Bubuk Daun Pisang Kering Alami" loading="lazy" decoding="async" class="w-full aspect-[16/10] sm:aspect-[4/3] object-cover group-hover:scale-105 transition duration-500">
                                 <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#162E1F]/90 via-[#162E1F]/45 to-transparent p-3 sm:p-4 text-white">
                                     <div class="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-[#DCE7C3]">100% Daun Pisang Pilihan</div>
                                     <div class="font-display text-sm sm:text-lg leading-tight">Bubuk Daun Pisang Kering</div>
@@ -361,7 +375,7 @@
     </section>
 
     {{-- 3. PROFIL PERUSAHAAN & KAPASITAS PRODUKSI --}}
-    <section id="profil-perusahaan" class="py-10 sm:py-12 lg:py-14 mood-atmosphere-home scroll-mt-20">
+    <section id="profil-perusahaan" class="py-10 sm:py-12 lg:py-14 mood-atmosphere-home scroll-mt-20 cv-auto-section">
         <div class="max-w-7xl mx-auto px-4 sm:px-8 space-y-6 sm:space-y-12">
             {{-- Kapasitas Produksi Card (2x2 Compact Grid on Mobile) --}}
             <div id="kapasitas" class="reveal-scale bg-[#1A3524] text-[#F7F5EE] rounded-3xl sm:rounded-[2.25rem] p-5 sm:p-12 lg:p-14 shadow-xl scroll-mt-24">
@@ -663,7 +677,7 @@
             ],
         ];
     @endphp
-    <section id="tim-kami" class="py-10 sm:py-12 lg:py-14 section-stone-blend scroll-mt-20 overflow-hidden">
+    <section id="tim-kami" class="py-10 sm:py-12 lg:py-14 section-stone-blend scroll-mt-20 overflow-hidden cv-auto-section">
         <div class="max-w-7xl mx-auto px-4 sm:px-8">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-3 sm:mb-6">
                 <div class="reveal space-y-1 sm:space-y-2">
@@ -720,9 +734,9 @@
                                 {{-- Cutout Portrait without Background --}}
                                 <div class="team-portrait-wrap select-none" data-team-portrait>
                                     <img
-                                        src="{{ asset($person['photo']) }}"
+                                        src="{{ \App\Models\Product::resolveAssetUrl($person['photo']) }}"
                                         alt="{{ $person['name'] }} — {{ $person['role'] }}"
-                                        loading="eager"
+                                        loading="lazy"
                                         decoding="async"
                                         class="team-cutout-img h-full w-auto max-w-full object-contain object-bottom pointer-events-none"
                                     >
@@ -844,7 +858,7 @@
 
                     {{-- Right: Deep Forest Team Summary Card --}}
                     <div class="lg:col-span-5 relative overflow-hidden bg-[#1A3524] text-[#F7F5EE] rounded-3xl p-7 shadow-lg flex flex-col justify-between gap-6">
-                        <div class="pointer-events-none absolute -top-16 -right-16 w-48 h-48 rounded-full bg-[#DFC89F]/15 blur-3xl"></div>
+                        <div class="pointer-events-none absolute -top-20 -right-20 w-64 h-64 rounded-full" style="background: radial-gradient(circle, rgba(223, 200, 159, 0.22) 0%, transparent 70%);"></div>
                         <div class="relative z-10 space-y-3">
                             <span class="inline-block text-[11px] font-bold uppercase tracking-[0.16em] text-[#DFC89F]">
                                 {{ $group['summary_eyebrow'] }}
@@ -916,7 +930,7 @@
     </section>
 
     {{-- 5. KEUNGGULAN BISNIS & ALUR PENGOLAHAN HIGIENIS --}}
-    <section class="py-10 sm:py-12 lg:py-14 bg-[#F7F5EE]">
+    <section class="py-10 sm:py-12 lg:py-14 bg-[#F7F5EE] cv-auto-section">
         <div class="max-w-7xl mx-auto px-4 sm:px-8 space-y-8 sm:space-y-12">
             {{-- 6 Business Advantages + Desktop 3-Product Visual Showcase --}}
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10 lg:gap-12 items-center">
@@ -927,7 +941,7 @@
                             <div class="grid grid-cols-2 gap-2.5">
                                 {{-- Lini 1: Bubuk Cangkang Kerang --}}
                                 <a href="{{ route('product.show', 'bubuk-cangkang-kerang') }}" class="group relative col-span-2 aspect-[16/9] rounded-2xl overflow-hidden bg-[#F7F5EE] block">
-                                    <img src="{{ asset('images/products/bubuk-halus-macro.jpg') }}" alt="Bubuk Cangkang Kerang Alami PT Borneo Island" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105">
+                                    <img src="{{ \App\Models\Product::resolveAssetUrl('images/products/bubuk-halus-macro.jpg') }}" alt="Bubuk Cangkang Kerang Alami PT Borneo Island" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105">
                                     <div class="absolute inset-0 bg-gradient-to-b from-[#13281B]/45 via-transparent to-[#13281B]/25 pointer-events-none"></div>
                                     <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/90 backdrop-blur-sm text-[11px] font-bold text-[#1A3524] shadow-xs">
                                         Bubuk Cangkang Kerang
@@ -936,7 +950,7 @@
 
                                 {{-- Lini 2: Bonggol Jagung Kering --}}
                                 <a href="{{ route('product.show', 'bonggol-jagung-kering') }}" class="group relative aspect-square rounded-2xl overflow-hidden bg-[#FAF5E8] block">
-                                    <img src="{{ asset('images/products/bonggol-jagung-kering.jpg') }}" alt="Bonggol Jagung Kering Alami PT Borneo Island" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105">
+                                    <img src="{{ \App\Models\Product::resolveAssetUrl('images/products/bonggol-jagung-kering.jpg') }}" alt="Bonggol Jagung Kering Alami PT Borneo Island" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105">
                                     <div class="absolute inset-0 bg-gradient-to-t from-[#13281B]/65 via-transparent to-transparent pointer-events-none"></div>
                                     <span class="absolute bottom-2.5 left-2.5 px-2.5 py-1 rounded-full bg-white/90 backdrop-blur-sm text-[10.5px] font-bold text-[#1A3524] shadow-xs">
                                         Bonggol Jagung
@@ -945,7 +959,7 @@
 
                                 {{-- Lini 3: Bubuk Daun Pisang Kering --}}
                                 <a href="{{ route('product.show', 'bubuk-daun-pisang-kering') }}" class="group relative aspect-square rounded-2xl overflow-hidden bg-[#EFF5EB] block">
-                                    <img src="{{ asset('images/products/daun-pisang-bubuk.jpg') }}" alt="Bubuk Daun Pisang Kering Alami PT Borneo Island" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105">
+                                    <img src="{{ \App\Models\Product::resolveAssetUrl('images/products/daun-pisang-bubuk.jpg') }}" alt="Bubuk Daun Pisang Kering Alami PT Borneo Island" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105">
                                     <div class="absolute inset-0 bg-gradient-to-t from-[#13281B]/65 via-transparent to-transparent pointer-events-none"></div>
                                     <span class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-full bg-white/90 backdrop-blur-sm text-[10.5px] font-bold text-[#1A3524] shadow-xs">
                                         Daun Pisang
@@ -1057,7 +1071,7 @@
     </section>
 
     {{-- 5. VIDEO TUTORIAL PEMAKAIAN & 4 LANGKAH APLIKASI --}}
-    <section id="panduan-pemakaian" class="py-10 sm:py-12 lg:py-14 section-stone-blend scroll-mt-20">
+    <section id="panduan-pemakaian" class="py-10 sm:py-12 lg:py-14 section-stone-blend scroll-mt-20 cv-auto-section">
         <div class="max-w-7xl mx-auto px-4 sm:px-8">
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-6 mb-5 sm:mb-10">
                 <div class="reveal max-w-2xl space-y-1 sm:space-y-2">
@@ -1254,7 +1268,7 @@
     </section>
 
     {{-- 6. SEKTOR PENGGUNAAN CAROUSEL --}}
-    <section class="py-10 sm:py-12 lg:py-14 bg-[#F7F5EE]" data-carousel-wrap>
+    <section class="py-10 sm:py-12 lg:py-14 bg-[#F7F5EE] cv-auto-section" data-carousel-wrap>
         <div class="max-w-7xl mx-auto px-4 sm:px-8">
             <div class="flex items-end justify-between gap-4 mb-5 sm:mb-9">
                 <div class="reveal space-y-1 sm:space-y-2">
@@ -1314,7 +1328,7 @@
                     <article class="snap-start shrink-0 w-[72%] sm:w-[46%] lg:w-[31%] bg-[#1A3524] text-[#F7F5EE] rounded-2xl sm:rounded-3xl p-3 sm:p-4 flex flex-col justify-between gap-3 sm:gap-4 shadow-md">
                         <div class="space-y-2.5 sm:space-y-4">
                             <div class="aspect-[16/10] rounded-xl sm:rounded-2xl overflow-hidden bg-[#13281B]">
-                                <img src="{{ asset($sec['img']) }}" alt="{{ $sec['sector'] }}" loading="lazy" decoding="async" class="w-full h-full object-cover opacity-90 hover:scale-105 transition duration-500">
+                                <img src="{{ \App\Models\Product::resolveAssetUrl($sec['img']) }}" alt="{{ $sec['sector'] }}" loading="lazy" decoding="async" class="w-full h-full object-cover opacity-90 hover:scale-105 transition duration-500">
                             </div>
                             <div class="px-1 sm:px-2 space-y-1 sm:space-y-1.5">
                                 <h3 class="font-display text-lg sm:text-2xl text-white leading-snug">{{ $sec['sector'] }}</h3>
@@ -1334,7 +1348,7 @@
 
     {{-- 7. ULASAN & RATING PELANGGAN PREVIEW (SWIPEABLE ON MOBILE) --}}
     @if($reviews->isNotEmpty())
-        <section class="py-10 sm:py-12 lg:py-14 section-stone-blend">
+        <section class="py-10 sm:py-12 lg:py-14 section-stone-blend cv-auto-section">
             <div class="max-w-7xl mx-auto px-4 sm:px-8">
                 <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3.5 sm:gap-6 mb-5 sm:mb-10">
                     <div class="reveal space-y-1 sm:space-y-2">
@@ -1447,7 +1461,7 @@ document.addEventListener('DOMContentLoaded', () => {
         bgs.forEach((el) => el.classList.toggle('is-active', el.dataset.moodBg === key));
         visuals.forEach((el) => el.classList.toggle('is-hidden', el.dataset.moodVisual !== key));
 
-        if (glowEl) glowEl.style.backgroundColor = cfg.glow;
+        if (glowEl) glowEl.style.setProperty('--hero-glow-color', cfg.glow);
         if (iconEl) iconEl.textContent = cfg.icon;
         if (titleEl) titleEl.textContent = cfg.title;
         if (subEl) subEl.textContent = cfg.sub;
@@ -1457,11 +1471,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+    let heroInView = true;
+    if ('IntersectionObserver' in window) {
+        const heroObs = new IntersectionObserver((entries) => {
+            heroInView = Boolean(entries[0]?.isIntersecting);
+        }, { threshold: 0.05 });
+        heroObs.observe(hero);
+    }
+
     const startAutoCycle = () => {
         if (reducedMotion) return;
         if (autoTimer) clearInterval(autoTimer);
         autoTimer = setInterval(() => {
-            if (document.hidden) return;
+            if (document.hidden || !heroInView) return;
             activateMood(keys[(currentIdx + 1) % keys.length]);
         }, 4500);
     };

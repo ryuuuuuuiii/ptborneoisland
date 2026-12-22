@@ -7,9 +7,9 @@
     <section class="relative pt-24 pb-8 sm:pt-36 sm:pb-18 bg-[#1A3524] text-[#F7F5EE] overflow-hidden">
         <div class="absolute inset-0 pointer-events-none">
             <div class="grid grid-cols-3 h-full w-full opacity-25">
-                <img src="{{ asset('images/site/hero-shells-bg.jpg') }}" alt="" class="w-full h-full object-cover">
-                <img src="{{ asset('images/products/bonggol-jagung-utama.jpg') }}" alt="" class="w-full h-full object-cover">
-                <img src="{{ asset('images/products/daun-pisang-bubuk.jpg') }}" alt="" class="w-full h-full object-cover">
+                <img src="{{ \App\Models\Product::resolveAssetUrl('images/site/hero-shells-bg.jpg') }}" alt="" decoding="async" class="w-full h-full object-cover">
+                <img src="{{ \App\Models\Product::resolveAssetUrl('images/products/bonggol-jagung-utama.jpg') }}" alt="" decoding="async" class="w-full h-full object-cover">
+                <img src="{{ \App\Models\Product::resolveAssetUrl('images/products/daun-pisang-bubuk.jpg') }}" alt="" decoding="async" class="w-full h-full object-cover">
             </div>
             <div class="absolute inset-0 bg-gradient-to-r from-[#13281B]/95 via-[#1A3524]/88 to-[#13281B]/82"></div>
         </div>

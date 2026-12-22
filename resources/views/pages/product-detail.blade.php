@@ -692,7 +692,7 @@
                         <article class="snap-start shrink-0 w-[80%] sm:w-[60%] md:w-auto group rounded-2xl sm:rounded-3xl bg-[#FAF5E8] border border-[#E6D6B5] overflow-hidden flex flex-col justify-between card-lift">
                             <div>
                                 <div class="relative aspect-[16/10] sm:aspect-[4/3] overflow-hidden bg-[#F2E5C9]">
-                                    <img src="{{ asset('images/products/bonggol-jagung-utama.jpg') }}" alt="Contoh Olahan Bubuk Bonggol Jagung" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                                    <img src="{{ \App\Models\Product::resolveAssetUrl('images/products/bonggol-jagung-utama.jpg') }}" alt="Contoh Olahan Bubuk Bonggol Jagung" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
                                     <span class="absolute top-2.5 left-2.5 sm:top-3 sm:left-3 px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-[11px] font-bold bg-[#5C3B14] text-[#F7DFAC] shadow-sm">
                                         Potensi Olahan 01
                                     </span>
@@ -713,7 +713,7 @@
                         <article class="snap-start shrink-0 w-[80%] sm:w-[60%] md:w-auto group rounded-2xl sm:rounded-3xl bg-[#FAF5E8] border border-[#E6D6B5] overflow-hidden flex flex-col justify-between card-lift">
                             <div>
                                 <div class="relative aspect-[16/10] sm:aspect-[4/3] overflow-hidden bg-[#F2E5C9]">
-                                    <img src="{{ asset('images/products/bonggol-jagung-briket.jpg') }}" alt="Contoh Olahan Briket Bonggol Jagung" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                                    <img src="{{ \App\Models\Product::resolveAssetUrl('images/products/bonggol-jagung-briket.jpg') }}" alt="Contoh Olahan Briket Bonggol Jagung" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
                                     <span class="absolute top-2.5 left-2.5 sm:top-3 sm:left-3 px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-[11px] font-bold bg-[#5C3B14] text-[#F7DFAC] shadow-sm">
                                         Potensi Olahan 02
                                     </span>
@@ -734,7 +734,7 @@
                         <article class="snap-start shrink-0 w-[80%] sm:w-[60%] md:w-auto group rounded-2xl sm:rounded-3xl bg-[#FAF5E8] border border-[#E6D6B5] overflow-hidden flex flex-col justify-between card-lift">
                             <div>
                                 <div class="relative aspect-[16/10] sm:aspect-[4/3] overflow-hidden bg-[#F2E5C9]">
-                                    <img src="{{ asset('images/products/bonggol-jagung-catlitter.jpg') }}" alt="Contoh Olahan Cat Litter Bonggol Jagung" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                                    <img src="{{ \App\Models\Product::resolveAssetUrl('images/products/bonggol-jagung-catlitter.jpg') }}" alt="Contoh Olahan Cat Litter Bonggol Jagung" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
                                     <span class="absolute top-2.5 left-2.5 sm:top-3 sm:left-3 px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-[11px] font-bold bg-[#5C3B14] text-[#F7DFAC] shadow-sm">
                                         Potensi Olahan 03
                                     </span>

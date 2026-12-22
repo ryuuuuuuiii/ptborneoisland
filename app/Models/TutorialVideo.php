@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Facades\Cache;
 
 class TutorialVideo extends Model
 {
@@ -28,6 +29,17 @@ class TutorialVideo extends Model
             'is_featured' => 'boolean',
             'is_active' => 'boolean',
         ];
+    }
+
+    protected static function booted(): void
+    {
+        $flush = static function (): void {
+            Cache::forget('home_page_data');
+            Cache::forget('catalog_base_data');
+        };
+
+        static::saved($flush);
+        static::deleted($flush);
     }
 
     public function product(): BelongsTo
@@ -81,7 +93,7 @@ class TutorialVideo extends Model
             return "https://img.youtube.com/vi/{$ytId}/hqdefault.jpg";
         }
 
-        return asset('images/site/farm-application.jpg');
+        return Product::resolveAssetUrl('images/site/farm-application.jpg');
     }
 
     public function getSourceTypeAttribute(): string

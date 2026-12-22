@@ -143,6 +143,12 @@
     transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
     will-change: opacity, transform;
 }
+.reveal.is-revealed,
+.reveal-left.is-revealed,
+.reveal-right.is-revealed,
+.reveal-scale.is-revealed {
+    will-change: auto;
+}
 .reveal { transform: translate3d(0, 26px, 0); }
 .reveal-left { transform: translate3d(-28px, 0, 0); }
 .reveal-right { transform: translate3d(28px, 0, 0); }
@@ -418,7 +424,6 @@
     transform: scale(1.04);
     transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
     pointer-events: none;
-    will-change: opacity, transform;
 }
 .hero-mood-bg.is-active {
     opacity: 1;
@@ -457,8 +462,24 @@
     background-repeat: no-repeat;
 }
 
-/* Mobile-first polish: snappier reveals, bottom nav safe area & accordions */
+/* Below-the-fold sections skip initial off-screen layout/paint for 60fps scroll */
+.cv-auto-section {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 720px;
+}
+
+/* Mobile-first polish: snappier reveals, lighter GPU blur on mobile, bottom nav safe area & accordions */
 @media (max-width: 767px) {
+    .site-nav-inner {
+        background-color: rgba(247, 245, 238, 0.72);
+        -webkit-backdrop-filter: blur(10px);
+        backdrop-filter: blur(10px);
+    }
+    .site-nav-wrap.is-scrolled {
+        background-color: rgba(247, 245, 238, 0.78);
+        -webkit-backdrop-filter: blur(10px);
+        backdrop-filter: blur(10px);
+    }
     .reveal,
     .reveal-left,
     .reveal-right,
@@ -1069,7 +1090,6 @@
     visibility: hidden;
     pointer-events: none;
     transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.28s;
-    will-change: opacity;
 }
 
 .sk-overlay.is-visible {

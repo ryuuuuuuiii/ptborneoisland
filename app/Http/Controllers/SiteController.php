@@ -11,6 +11,7 @@ use App\Models\TutorialVideo;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
@@ -18,40 +19,44 @@ class SiteController extends Controller
 {
     public function home(): View
     {
-        $products = Product::query()
-            ->with(['variants', 'images'])
-            ->whereIn('status', ['active', 'coming_soon'])
-            ->orderBy('sort_order')
-            ->orderBy('id')
-            ->get();
+        $data = Cache::remember('home_page_data', 180, function () {
+            $products = Product::query()
+                ->with(['variants', 'images'])
+                ->whereIn('status', ['active', 'coming_soon'])
+                ->orderBy('sort_order')
+                ->orderBy('id')
+                ->get();
 
-        $flagship = $products->firstWhere('status', 'active') ?? $products->first();
+            $flagship = $products->firstWhere('status', 'active') ?? $products->first();
 
-        $featuredVideos = TutorialVideo::query()
-            ->with('product')
-            ->where('is_active', true)
-            ->orderByDesc('is_featured')
-            ->orderBy('sort_order')
-            ->get();
+            $featuredVideos = TutorialVideo::query()
+                ->with('product')
+                ->where('is_active', true)
+                ->orderByDesc('is_featured')
+                ->orderBy('sort_order')
+                ->get();
 
-        $reviews = Review::query()
-            ->where('is_approved', true)
-            ->orderByDesc('is_featured')
-            ->latest()
-            ->take(4)
-            ->get();
+            $reviews = Review::query()
+                ->where('is_approved', true)
+                ->orderByDesc('is_featured')
+                ->latest()
+                ->take(4)
+                ->get();
 
-        $reviewAgg = Review::query()
-            ->where('is_approved', true)
-            ->selectRaw('COUNT(*) as cnt, AVG(rating) as avg_rating')
-            ->first();
+            $reviewAgg = Review::query()
+                ->where('is_approved', true)
+                ->selectRaw('COUNT(*) as cnt, AVG(rating) as avg_rating')
+                ->first();
 
-        $reviewStats = [
-            'count' => (int) ($reviewAgg->cnt ?? 0),
-            'average' => round((float) ($reviewAgg->avg_rating ?? 5.0), 1),
-        ];
+            $reviewStats = [
+                'count' => (int) ($reviewAgg->cnt ?? 0),
+                'average' => round((float) ($reviewAgg->avg_rating ?? 5.0), 1),
+            ];
 
-        return view('pages.home', compact('products', 'flagship', 'featuredVideos', 'reviews', 'reviewStats'));
+            return compact('products', 'flagship', 'featuredVideos', 'reviews', 'reviewStats');
+        });
+
+        return view('pages.home', $data);
     }
 
     public function catalog(Request $request): View
@@ -59,6 +64,34 @@ class SiteController extends Controller
         $search = trim((string) $request->query('q', ''));
         $status = trim((string) $request->query('status', 'all'));
         $sector = trim((string) $request->query('sektor', ''));
+
+        if ($search === '' && $status === 'all' && $sector === '') {
+            $cached = Cache::remember('catalog_base_data', 180, function () {
+                $products = Product::query()
+                    ->with(['variants', 'images'])
+                    ->whereIn('status', ['active', 'coming_soon'])
+                    ->orderBy('sort_order')
+                    ->orderBy('id')
+                    ->get();
+
+                $videos = TutorialVideo::query()
+                    ->with('product')
+                    ->where('is_active', true)
+                    ->orderByDesc('is_featured')
+                    ->orderBy('sort_order')
+                    ->get();
+
+                return compact('products', 'videos');
+            });
+
+            return view('pages.catalog', [
+                'products' => $cached['products'],
+                'videos' => $cached['videos'],
+                'search' => $search,
+                'status' => $status,
+                'sector' => $sector,
+            ]);
+        }
 
         $query = Product::query()
             ->with(['variants', 'images'])
@@ -146,43 +179,49 @@ class SiteController extends Controller
 
     public function reviews(): View
     {
-        $products = Product::query()
-            ->whereIn('status', ['active', 'coming_soon'])
-            ->orderBy('sort_order')
-            ->get(['id', 'name', 'slug']);
+        $data = Cache::remember('reviews_page_data', 180, function () {
+            $products = Product::query()
+                ->whereIn('status', ['active', 'coming_soon'])
+                ->orderBy('sort_order')
+                ->get(['id', 'name', 'slug']);
 
-        $reviews = Review::query()
-            ->with('product:id,name,slug')
-            ->where('is_approved', true)
-            ->latest()
-            ->get();
+            $reviews = Review::query()
+                ->with('product:id,name,slug')
+                ->where('is_approved', true)
+                ->latest()
+                ->get();
 
-        $reviewStats = [
-            'count' => $reviews->count(),
-            'average' => $reviews->count() > 0 ? round((float) $reviews->avg('rating'), 1) : 5.0,
-        ];
+            $reviewStats = [
+                'count' => $reviews->count(),
+                'average' => $reviews->count() > 0 ? round((float) $reviews->avg('rating'), 1) : 5.0,
+            ];
 
-        $sectors = [
-            'Semua',
-            'Pertanian',
-            'Petshop & Cat Litter',
-            'Energi & Briket',
-            'Perikanan & Organik',
-            'Peternakan',
-            'Toko & Kelompok Tani',
-        ];
+            $sectors = [
+                'Semua',
+                'Pertanian',
+                'Petshop & Cat Litter',
+                'Energi & Briket',
+                'Perikanan & Organik',
+                'Peternakan',
+                'Toko & Kelompok Tani',
+            ];
 
-        return view('pages.reviews', compact('products', 'reviews', 'reviewStats', 'sectors'));
+            return compact('products', 'reviews', 'reviewStats', 'sectors');
+        });
+
+        return view('pages.reviews', $data);
     }
 
     public function contact(): View
     {
-        $products = Product::query()
-            ->with('variants')
-            ->whereIn('status', ['active', 'coming_soon'])
-            ->orderBy('sort_order')
-            ->orderBy('id')
-            ->get();
+        $products = Cache::remember('contact_products_data', 180, function () {
+            return Product::query()
+                ->with('variants')
+                ->whereIn('status', ['active', 'coming_soon'])
+                ->orderBy('sort_order')
+                ->orderBy('id')
+                ->get();
+        });
 
         return view('pages.contact', compact('products'));
     }

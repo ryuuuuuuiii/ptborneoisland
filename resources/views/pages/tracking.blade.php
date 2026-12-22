@@ -17,7 +17,7 @@
     {{-- Header Banner + Order Code Search (Compact Above-the-Fold When Order Found!) --}}
     <section class="relative {{ $hasOrder ? 'pt-22 pb-5 sm:pt-28 sm:pb-7' : 'pt-24 pb-8 sm:pt-34 sm:pb-14' }} bg-[#1A3524] text-[#F7F5EE] overflow-hidden">
         <div class="absolute inset-0 pointer-events-none opacity-22">
-            <img src="{{ asset('images/site/facility.jpg') }}" alt="" class="w-full h-full object-cover">
+            <img src="{{ \App\Models\Product::resolveAssetUrl('images/site/facility.jpg') }}" alt="" decoding="async" class="w-full h-full object-cover">
             <div class="absolute inset-0 bg-gradient-to-r from-[#13281B]/95 via-[#1A3524]/90 to-[#13281B]/85"></div>
         </div>
         <div class="pointer-events-none absolute inset-x-0 bottom-0 h-5 sm:h-7 hero-fade-to-cream z-10" aria-hidden="true"></div>

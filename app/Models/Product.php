@@ -54,10 +54,20 @@ class Product extends Model
         ];
     }
 
+    protected static array $webpAvailability = [];
+
     protected static function booted(): void
     {
-        static::saved(fn () => Cache::forget('nav_products_list'));
-        static::deleted(fn () => Cache::forget('nav_products_list'));
+        $flush = static function (): void {
+            Cache::forget('nav_products_list');
+            Cache::forget('home_page_data');
+            Cache::forget('catalog_base_data');
+            Cache::forget('reviews_page_data');
+            Cache::forget('contact_products_data');
+        };
+
+        static::saved($flush);
+        static::deleted($flush);
     }
 
     public function variants(): HasMany
@@ -88,16 +98,27 @@ class Product extends Model
     public static function resolveAssetUrl(?string $path, string $fallback = 'images/products/cangkang-kerang-kemasan-1kg.png'): string
     {
         if (blank($path)) {
-            return asset($fallback);
+            $path = $fallback;
         }
         if (Str::startsWith($path, ['http://', 'https://', '/'])) {
             return $path;
         }
-        if (Str::startsWith($path, ['images/', 'storage/'])) {
-            return asset($path);
+
+        $relative = Str::startsWith($path, ['images/', 'storage/'])
+            ? $path
+            : 'storage/' . ltrim($path, '/');
+
+        if (Str::startsWith($relative, 'images/') && preg_match('/\.(jpe?g|png)$/i', $relative)) {
+            $webpRelative = preg_replace('/\.(jpe?g|png)$/i', '.webp', $relative);
+            if (! array_key_exists($webpRelative, static::$webpAvailability)) {
+                static::$webpAvailability[$webpRelative] = is_file(public_path($webpRelative));
+            }
+            if (static::$webpAvailability[$webpRelative]) {
+                return asset($webpRelative);
+            }
         }
 
-        return asset('storage/' . ltrim($path, '/'));
+        return asset($relative);
     }
 
     public function getMainImageUrlAttribute(): string
@@ -114,7 +135,7 @@ class Product extends Model
             return "https://img.youtube.com/vi/{$ytId}/hqdefault.jpg";
         }
 
-        return asset('images/site/farm-application.jpg');
+        return static::resolveAssetUrl('images/site/farm-application.jpg');
     }
 
     public function getVideoEmbedUrlAttribute(): ?string
@@ -181,8 +202,8 @@ class Product extends Model
                 'label' => 'Bahan Baku Biomassa',
                 'short_label' => 'Bonggol Jagung',
                 'icon' => '🌽',
-                'hero_bg' => asset('images/products/bonggol-jagung-kering.jpg'),
-                'band_bg' => asset('images/products/bonggol-jagung-utama.jpg'),
+                'hero_bg' => static::resolveAssetUrl('images/products/bonggol-jagung-kering.jpg'),
+                'band_bg' => static::resolveAssetUrl('images/products/bonggol-jagung-utama.jpg'),
                 'page_bg' => '#FAF5E8',
                 'page_gradient' => 'radial-gradient(circle at 14% 8%, rgba(235, 193, 104, 0.34), transparent 46%), radial-gradient(circle at 88% 18%, rgba(164, 106, 36, 0.13), transparent 44%), #FAF5E8',
                 'card_stage_bg' => 'linear-gradient(145deg, rgba(244, 228, 193, 0.90), rgba(250, 245, 232, 0.92))',
@@ -202,8 +223,8 @@ class Product extends Model
                 'label' => 'Serat Organik Alami',
                 'short_label' => 'Daun Pisang Kering',
                 'icon' => '🍃',
-                'hero_bg' => asset('images/products/daun-pisang-bubuk.jpg'),
-                'band_bg' => asset('images/site/farm-application.jpg'),
+                'hero_bg' => static::resolveAssetUrl('images/products/daun-pisang-bubuk.jpg'),
+                'band_bg' => static::resolveAssetUrl('images/site/farm-application.jpg'),
                 'page_bg' => '#F3F6EE',
                 'page_gradient' => 'radial-gradient(circle at 12% 8%, rgba(154, 182, 124, 0.30), transparent 46%), radial-gradient(circle at 86% 18%, rgba(36, 74, 46, 0.11), transparent 44%), #F3F6EE',
                 'card_stage_bg' => 'linear-gradient(145deg, rgba(223, 234, 210, 0.92), rgba(243, 246, 238, 0.92))',
@@ -222,8 +243,8 @@ class Product extends Model
             'label' => 'Kalsium Alami Grade A',
             'short_label' => 'Cangkang Kerang',
             'icon' => '🐚',
-            'hero_bg' => asset('images/site/hero-shells-bg.jpg'),
-            'band_bg' => asset('images/products/bubuk-halus-macro.jpg'),
+            'hero_bg' => static::resolveAssetUrl('images/site/hero-shells-bg.jpg'),
+            'band_bg' => static::resolveAssetUrl('images/products/bubuk-halus-macro.jpg'),
             'page_bg' => '#F7F5EE',
             'page_gradient' => 'radial-gradient(circle at 12% 8%, rgba(223, 200, 159, 0.32), transparent 46%), radial-gradient(circle at 88% 18%, rgba(26, 53, 36, 0.09), transparent 42%), #F7F5EE',
             'card_stage_bg' => 'linear-gradient(145deg, rgba(236, 229, 216, 0.90), rgba(247, 245, 238, 0.92))',
